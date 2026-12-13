@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { -webkit-font-smoothing: antialiased; }
+body { color: #222; background: #fff; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid #222; outline-offset: 2px; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@layer components {
+  .btn-primary { @apply rounded-lg bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] px-6 py-3.5 text-base font-semibold text-white transition active:scale-[0.98] disabled:opacity-50; }
+  .btn-dark { @apply rounded-lg bg-ink px-6 py-3 text-base font-semibold text-white transition hover:bg-black active:scale-[0.98] disabled:opacity-50; }
+  .btn-ghost { @apply rounded-lg border border-ink px-5 py-3 text-base font-semibold transition hover:bg-wash; }
+  .field { @apply w-full rounded-lg border border-[#B0B0B0] px-3 py-3 text-base outline-none transition focus:border-ink focus:ring-1 focus:ring-ink; }
+  .chip { @apply rounded-full border border-line px-4 py-2 text-sm transition hover:border-ink; }
+  .skeleton { @apply animate-pulse rounded-xl bg-[#EBEBEB]; }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98) } to { opacity: 1; transform: none } }
+.pop { animation: pop .18s ease-out; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+.toast-in { animation: toastIn .2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .pop, .toast-in { animation: none; } }
